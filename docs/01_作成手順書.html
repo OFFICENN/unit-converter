@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>単位変換アプリ 作成手順書</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fc; padding: 2rem 1rem; }
+    .container { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.06); padding: 3rem; }
+    h1 { font-size: 1.8rem; color: #059669; border-bottom: 3px solid #059669; padding-bottom: .5rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.35rem; color: #065f46; margin-top: 2.5rem; margin-bottom: .75rem; padding-left: .75rem; border-left: 4px solid #10b981; }
+    h3 { font-size: 1.1rem; color: #047857; margin-top: 1.5rem; margin-bottom: .5rem; }
+    p { margin-bottom: .75rem; }
+    hr { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: .6rem .8rem; text-align: left; }
+    th { background: #ecfdf5; color: #065f46; font-weight: 600; }
+    tr:nth-child(even) td { background: #fafffe; }
+    pre { background: #1e1e2e; color: #cdd6f4; border-radius: 10px; padding: 1rem 1.25rem; overflow-x: auto; margin: .75rem 0 1rem; font-size: .85rem; line-height: 1.6; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; }
+    p code, li code { background: #ecfdf5; color: #059669; padding: .15rem .4rem; border-radius: 4px; font-size: .88em; }
+    ul, ol { margin: .5rem 0 1rem 1.5rem; }
+    li { margin-bottom: .3rem; }
+    strong { color: #065f46; }
+    .tree { background: #f8f9fc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; font-family: monospace; font-size: .85rem; white-space: pre; overflow-x: auto; margin: .75rem 0 1rem; line-height: 1.7; }
+    @media (max-width: 640px) { .container { padding: 1.5rem; } h1 { font-size: 1.4rem; } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+<h1>単位変換アプリ 作成手順書</h1>
+
+<h2>概要</h2>
+<p>Cursor + Vite + React + TailwindCSS で単位変換Webアプリを作成し、GitHub + Vercel で公開するまでの手順をまとめたものです。</p>
+
+<hr>
+
+<h2>使用ツール</h2>
+<table>
+  <tr><th>ツール</th><th>用途</th></tr>
+  <tr><td>Cursor</td><td>コード作成・編集（AI搭載IDE）</td></tr>
+  <tr><td>Vite</td><td>開発サーバー・ビルドツール</td></tr>
+  <tr><td>React + TypeScript</td><td>UIフレームワーク</td></tr>
+  <tr><td>TailwindCSS v4</td><td>スタイリング</td></tr>
+  <tr><td>GitHub</td><td>ソースコード管理</td></tr>
+  <tr><td>Vercel</td><td>ホスティング・自動デプロイ</td></tr>
+</table>
+
+<hr>
+
+<h2>STEP 1：プロジェクト作成</h2>
+<pre><code>npm create vite@latest unit-converter -- --template react-ts
+cd unit-converter
+npm install</code></pre>
+
+<h2>STEP 2：TailwindCSS インストール</h2>
+<pre><code>npm install -D tailwindcss @tailwindcss/vite</code></pre>
+
+<h3>vite.config.ts に追加</h3>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});</code></pre>
+
+<h3>src/index.css の先頭に追加</h3>
+<pre><code>@import "tailwindcss";</code></pre>
+
+<h2>STEP 3：ファイル構成</h2>
+<div class="tree">unit-converter/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── vercel.json               ← Vercelビルド設定
+└── src/
+    ├── main.tsx              ← エントリーポイント
+    ├── App.tsx               ← メインコンポーネント
+    ├── index.css             ← TailwindCSS + カスタムスタイル
+    ├── vite-env.d.ts         ← Vite型定義
+    ├── components/
+    │   ├── Header.tsx              ← ヘッダー（ユーザー名表示）
+    │   ├── DarkModeToggle.tsx      ← ダークモード切替ボタン
+    │   ├── CategorySelector.tsx    ← カテゴリ切替タブ
+    │   ├── UnitConverter.tsx       ← 単位変換メインUI
+    │   ├── Toast.tsx               ← 通知トースト
+    │   └── NameSettingModal.tsx    ← 名前設定モーダル
+    ├── hooks/
+    │   ├── useUserName.ts          ← ユーザー名管理
+    │   └── useDarkMode.ts          ← ダークモード管理
+    └── utils/
+        └── unitData.ts             ← 単位定義・変換ロジック</div>
+
+<h2>STEP 4：動作確認</h2>
+<pre><code>npm run dev
+# → http://localhost:5173/ で確認</code></pre>
+
+<h2>STEP 5：GitHubにリポジトリ作成 &amp; Push</h2>
+
+<h3>5-1. GitHubでリポジトリ作成</h3>
+<ol>
+  <li><a href="https://github.com/new">https://github.com/new</a> を開く</li>
+  <li>Repository name: <code>unit-converter</code></li>
+  <li>Public を選択</li>
+  <li>README等のチェックはすべて外す</li>
+  <li>「Create repository」をクリック</li>
+</ol>
+
+<h3>5-2. ローカルからPush</h3>
+<pre><code>git init
+git add -A
+git commit -m "feat: 単位変換Webアプリ初期実装"
+git remote add origin https://github.com/あなたのユーザー名/unit-converter.git
+git branch -M main
+git push -u origin main</code></pre>
+
+<h2>STEP 6：Vercelでデプロイ</h2>
+<ol>
+  <li><a href="https://vercel.com/">https://vercel.com/</a> にGitHubアカウントでログイン</li>
+  <li>「Add New Project」をクリック</li>
+  <li><code>unit-converter</code> リポジトリを選択して「Import」</li>
+  <li>設定はデフォルトのまま「Deploy」をクリック</li>
+  <li>1〜2分で公開完了</li>
+  <li>公開URL（例: <code>https://unit-converter-xxxxx.vercel.app</code>）が発行される</li>
+</ol>
+
+<h2>STEP 7：以降の更新方法</h2>
+<p>コードを修正したら以下を実行するだけで自動デプロイされる：</p>
+<pre><code>git add -A
+git commit -m "変更内容の説明"
+git push</code></pre>
+<p>Vercelが自動検知して再ビルド・再デプロイしてくれる。</p>
+
+<hr>
+
+<h2>実装済み機能一覧</h2>
+<ul>
+  <li><strong>8カテゴリの単位変換</strong>: 長さ・重さ・温度・面積・体積・速度・時間・データ量</li>
+  <li><strong>リアルタイム変換</strong>: 数値入力と同時に結果が表示</li>
+  <li><strong>全単位一括表示</strong>: 選択カテゴリ内の全単位への変換結果を一覧表示</li>
+  <li><strong>入れ替えボタン</strong>: 変換元と変換先をワンクリックで入れ替え</li>
+  <li><strong>ワンクリックコピー</strong>: 変換結果をクリックでクリップボードにコピー</li>
+  <li><strong>日本独自の単位</strong>: 坪・畳・合・升にも対応</li>
+  <li><strong>ダークモード</strong>: システム設定追従 + 手動トグル</li>
+  <li><strong>ユーザー名カスタマイズ</strong>: 環境変数固定 / URLパラメータ / モーダル設定</li>
+  <li><strong>レスポンシブ対応</strong>: PC・スマホ</li>
+</ul>
+
+<hr>
+
+<h2>補足：主要な技術ポイント</h2>
+<ul>
+  <li>TailwindCSS v4 は <code>@tailwindcss/vite</code> プラグインで統合（v3以前とは設定方法が異なる）</li>
+  <li>ダークモードは <code>class</code> ベース（HTMLのルートに <code>dark</code> クラスを付与）</li>
+  <li>環境変数は <code>VITE_</code> プレフィックスが必須（Viteの仕様）</li>
+  <li><code>vercel.json</code> でビルドコマンドと出力ディレクトリを明示指定</li>
+  <li>単位変換は <code>toBase</code> / <code>fromBase</code> パターンで統一的に実装（基準単位経由で任意の単位間を変換）</li>
+  <li>温度のみ非線形変換（摂氏を基準に華氏・ケルビンを個別計算）</li>
+</ul>
+
+</div>
+</body>
+</html>

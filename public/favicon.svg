@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <circle cx="24" cy="24" r="22" fill="#10B981"/>
+  <path d="M14 20h8l-4 8h8l-10 10 4-10h-8z" fill="white" opacity="0.9"/>
+  <text x="30" y="18" font-size="12" font-weight="bold" fill="white" font-family="Arial">Ä</text>
+</svg>

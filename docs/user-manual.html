@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>単位変換アプリ 操作説明書</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 0; }
+  .header { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: #fff; padding: 48px 24px; text-align: center; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; text-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+  .header p { font-size: 15px; opacity: 0.9; }
+  .container { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 { font-size: 22px; color: #27ae60; border-left: 4px solid #27ae60; padding-left: 12px; margin: 40px 0 16px; }
+  h3 { font-size: 17px; color: #333; margin: 24px 0 8px; }
+  p, li { font-size: 15px; margin-bottom: 8px; }
+  ul, ol { padding-left: 24px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+  th, td { border: 1px solid #dee2e6; padding: 10px 14px; text-align: left; }
+  th { background: #eafaf1; color: #444; font-weight: 600; }
+  tr:nth-child(even) td { background: #f7fdf9; }
+  .url-box { background: #eafaf1; border: 2px solid #27ae60; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+  .url-box a { color: #27ae60; font-size: 18px; font-weight: 700; word-break: break-all; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+  .feature-card { background: #fff; border: 1px solid #e8eaed; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .feature-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .feature-card .title { font-weight: 700; font-size: 15px; color: #333; }
+  .feature-card .desc { font-size: 13px; color: #666; margin-top: 4px; }
+  .disclaimer { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 24px; margin: 24px 0; }
+  .disclaimer h3 { margin-top: 0; }
+  .disclaimer li { font-size: 14px; color: #555; }
+  .footer { text-align: center; padding: 32px; color: #999; font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
+  @media (max-width: 600px) { .header h1 { font-size: 22px; } .container { padding: 20px 16px 48px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>単位変換アプリ</h1>
+  <p>操作説明書</p>
+</div>
+
+<div class="container">
+
+  <h2>商品の特徴</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">📏</div>
+      <div class="title">8カテゴリ対応</div>
+      <div class="desc">長さ・重さ・温度・面積・体積・速度・時間・データ</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <div class="title">リアルタイム変換</div>
+      <div class="desc">入力と同時に結果が即座に表示</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📋</div>
+      <div class="title">全単位一覧表示</div>
+      <div class="desc">同カテゴリの全単位への変換を一目で確認</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🇯🇵</div>
+      <div class="title">日本の単位にも対応</div>
+      <div class="desc">坪・畳・合・升など日本独自の単位も収録</div>
+    </div>
+  </div>
+
+  <h2>アプリを開く</h2>
+  <div class="url-box">
+    <p style="margin-bottom: 8px; font-size: 14px; color: #555;">以下のURLをクリックしてアプリを開きます</p>
+    <a href="https://unit-converter-alpha-one.vercel.app" target="_blank">https://unit-converter-alpha-one.vercel.app</a>
+  </div>
+  <p>PC・スマートフォン・タブレットのブラウザからアクセスできます。インストール不要です。</p>
+
+  <h2>操作説明</h2>
+
+  <h3>カテゴリの選択</h3>
+  <p>画面上部に8つのカテゴリタブがあります。タップで切り替えできます。</p>
+  <table>
+    <tr><th>タブ</th><th>内容</th></tr>
+    <tr><td>📏 長さ</td><td>mm, cm, m, km, インチ, フィート, マイル 等</td></tr>
+    <tr><td>⚖️ 重さ</td><td>mg, g, kg, トン, オンス, ポンド 等</td></tr>
+    <tr><td>🌡️ 温度</td><td>摂氏, 華氏, ケルビン</td></tr>
+    <tr><td>📐 面積</td><td>mm², cm², m², km², 坪, 畳, エーカー 等</td></tr>
+    <tr><td>🧪 体積</td><td>mL, L, m³, ガロン, カップ, 合, 升 等</td></tr>
+    <tr><td>🚀 速度</td><td>m/s, km/h, mph, ノット 等</td></tr>
+    <tr><td>⏱️ 時間</td><td>ミリ秒, 秒, 分, 時間, 日, 週, 月, 年</td></tr>
+    <tr><td>💾 データ</td><td>bit, B, KB, MB, GB, TB 等</td></tr>
+  </table>
+
+  <h3>基本的な変換方法</h3>
+  <ol>
+    <li>カテゴリタブを選択します（例：📏 長さ）。</li>
+    <li>「変換元」に数値を入力します（例：100）。</li>
+    <li>変換元の単位をプルダウンで選択します（例：センチメートル）。</li>
+    <li>変換先の単位をプルダウンで選択します（例：インチ）。</li>
+    <li>結果が即座に表示されます。</li>
+  </ol>
+
+  <h3>入れ替え</h3>
+  <p>変換元と変換先の間にある ⇅ ボタンを押すと、単位と値が入れ替わります。</p>
+
+  <h3>全単位一覧</h3>
+  <p>数値を入力すると、画面下部に同じカテゴリ内の全単位への変換結果が一覧表示されます。</p>
+
+  <h3>ワンクリックコピー</h3>
+  <ul>
+    <li>変換結果の数値部分をクリックすると、値がクリップボードにコピーされます。</li>
+    <li>全単位一覧の各行をクリックしてもコピーできます。</li>
+    <li>コピー時に「コピーしました」とトーストが表示されます。</li>
+  </ul>
+
+  <h3>ダークモード</h3>
+  <p>画面右上の丸いボタンで切り替えできます。初回アクセス時はお使いの端末のシステム設定に自動追従します。手動で切り替えた場合、次回以降もその設定が記憶されます。</p>
+
+  <div class="disclaimer">
+    <h3>免責事項</h3>
+    <ul>
+      <li>本アプリは無保証で提供されます。利用によって生じた損害について、開発者は一切の責任を負いません。</li>
+      <li>変換結果は参考値です。学術的・業務的な用途では公式な換算表をご確認ください。</li>
+      <li>入力されたデータはお使いのブラウザ内でのみ処理され、外部サーバーには送信されません。</li>
+      <li>推奨ブラウザ：Google Chrome / Microsoft Edge / Safari / Firefox の最新版</li>
+      <li>アプリの仕様は予告なく変更される場合があります。</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; OFFICENN
+</div>
+
+</body>
+</html>
